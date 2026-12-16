@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Subquadratic value queries for exact submodular minimization
+  description: >-
+    For every sufficiently large finite ground set of size n, one randomized
+    procedure finds an exact minimizer of any real-valued submodular function
+    with probability at least 2/3 on each input. Every run uses at most
+    ceil(n^(2 - 1/1000000)) exact value queries, including unsuccessful runs.
+    The procedure uses fair random bits. The bound allows unrestricted
+    computation between queries and requires no minimum gap between values.
+  authors: [Kelin Zhu]  # Fill in the human formalization author names before submission.
+  responsible_maintainers: [Kelin Zhu]  # Fill in the human maintainer names before submission.
+  license: Apache-2.0  # Set the SPDX identifier and add the matching full license at the root.
+
+classification:
+  arxiv: [cs.DS, math.OC]
+  msc2020: [90C27, 68Q25, 68W20]
+
+sources:
+  - title: Subquadratic value queries for exact submodular minimization
+    type: paper
+    id: https://github.com/klezh1/tcs-results/blob/59ba320fdd01a5c5ca42bb3da72b8832d0758cd2/preprints/01-exact-sfm/subquadratic-submodular-minimization.pdf
+    location: Theorem 19.2, page 76
+    relationship: formalizes
+    note: >-
+      The working paper dated 13 December 2026 states the value-oracle model
+      in Section 1. Its title page lists no individual authors.
+  - title: A Faster Strongly Polynomial Time Algorithm for Submodular Function Minimization
+    type: paper
+    authors: [Alina Ene, Huy L. Nguyen]
+    id: https://arxiv.org/abs/2610.25403v2
+    location: Theorem 1, page 2
+    relationship: background
+    note: >-
+      This algorithm gives exact minimization with high probability using
+      O(n^2 log n) queries and strongly polynomial computation.
+  - title: Subquadratic Submodular Function Minimization
+    type: paper
+    authors: [Deeparnab Chakrabarty, Yin Tat Lee, Aaron Sidford, Sam Chiu-wai Wong]
+    id: https://arxiv.org/abs/1610.09800
+    location: Abstract
+    relationship: background
+    note: >-
+      The exact integer bound depends on the range. The bound for real
+      values in [-1, 1] gives additive approximation.
+  - title: Sparse Submodular Function Minimization
+    type: paper
+    authors: [Andrei Graur, Haotian Jiang, Aaron Sidford]
+    id: https://arxiv.org/abs/2309.16632
+    location: Abstract
+    relationship: background
+    note: >-
+      A small minimizer permits exact recovery with a query bound that
+      depends polynomially on its size.
+
+related_formalizations:
+  - id: https://github.com/klezh1/tcs-results/tree/59ba320fdd01a5c5ca42bb3da72b8832d0758cd2/lean/SFM
+    relationship: builds-on
+    note: >-
+      This repository includes the original Lean proof of
+      SFM.subquadratic_fair_bits and gives the query bound a separate
+      Challenge and Solution for comparison.
+
+status:
+  scope: >-
+    The comparison covers the query and success guarantees of Theorem 19.2.
+    Plans are chosen before the input function. Each node queries one subset
+    and branches on signs of rational affine forms of answers received.
+    The cap counts all calls, including repetitions. Success permits any
+    minimizer when values tie. Only Challenge.lean has an intentional statement
+    placeholder, excluded from the proof counts below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SFM.subquadratic_value_queries
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The formal proof works with an arbitrary finite ground type with decidable
+    equality and uses its own intermediate estimates. The asymptotic threshold
+    is existential. The comparison does not cover construction time, storage
+    or arithmetic costs in Appendix A. The separate theorems on terminating
+    plan search are present in the library and are not selected for comparison.
+    No priority claim is made.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT 6.3 Astra"]
+      tool_setup: >-
+        AI agents developed the mathematics and the Lean proofs, checked
+        intermediate arguments and ran Lean with Mathlib. The source repository
+        records minimal human intervention and completion of the main Lean proof
+        on 14 December 2026.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Agents extracted the SFM proof, prepared the comparison interface and
+        documented its scope and provenance.
+  notes: >-
+    A human directed the investigation and requested the formalization and
+    packaging. The source repository attributes almost all mathematical
+    insights to AI. Its owner disclaims credit for the underlying discoveries.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Agents reviewed the original development. Its main theorem was replayed
+    using Lean 4.36.0 and its exported proof was checked with nanoda 0.4.17.
+    On 16 December 2026 the standalone Challenge and Solution built against
+    the unchanged library. The local Lean 4.36.0 Comparator accepted the
+    selected theorem on macOS without its Linux sandbox. The bundled con-ron
+    in verified mode and NanoDa also accepted the exported Solution.
+    This records local checks only. No human peer review is claimed.

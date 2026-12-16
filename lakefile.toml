@@ -1,0 +1,18 @@
+# Retain the original package identifier for compatibility with the pinned Lean build.
+name = "jrp"
+version = "1.0.0"
+defaultTargets = ["SFM", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "aa54e0533be1bc5c6ef375596c154912e5003429"
+
+[[lean_lib]]
+name = "SFM"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["SFM.subquadratic_value_queries"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
